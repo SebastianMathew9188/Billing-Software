@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>Church Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css?v=9">
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#10b981">
+</head>
+
+<body class="page-col">
+
+    <!-- Top Bar (no sidebar, just logo + avatar) -->
+    <header class="dash-topbar" style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="dash-logo">
+            <span class="material-symbols-outlined">eco</span>
+            AgroBilling
+        </div>
+        <a href="/admin/" id="adminPanelBtn" style="display: flex; background: #00a685; color: #ffffff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600; align-items: center; gap: 4px;">
+            <span class="material-symbols-outlined" style="font-size: 16px;">shield_person</span>
+            Admin Panel
+        </a>
+    </header>
+
+    <main class="content-area flex-col gap-lg">
+
+        <!-- Greeting -->
+        <div>
+            <p class="dash-greeting" id="greetingTime">Good Morning</p>
+            <h1 class="dash-greeting-name">Hello</h1>
+        </div>
+
+        <!-- Swipable Stat Cards -->
+        <div class="stats-grid">
+            <!-- Card 1: Total Revenue -->
+            <div class="stat-card">
+                <span class="material-symbols-outlined stat-bg-icon">payments</span>
+                <div class="z-10">
+                    <div class="stat-icon-box mb-sm">
+                        <span class="material-symbols-outlined">currency_rupee</span>
+                    </div>
+                    <p class="stat-label">Total Revenue (All Time)</p>
+                    <h3 id="statRevenue" class="stat-value">₹--</h3>
+                </div>
+            </div>
+            <!-- Card 2: Top Performing Ward -->
+            <div class="stat-card">
+                <span class="material-symbols-outlined stat-bg-icon">groups</span>
+                <div class="z-10">
+                    <div class="stat-icon-box mb-sm">
+                        <span class="material-symbols-outlined">emoji_events</span>
+                    </div>
+                    <p class="stat-label">Top Performing Ward</p>
+                    <h3 id="statTopWard" class="stat-value">--</h3>
+                </div>
+            </div>
+            <!-- Card 3: Total Wards -->
+            <div class="stat-card">
+                <span class="material-symbols-outlined stat-bg-icon">location_city</span>
+                <div class="z-10">
+                    <div class="stat-icon-box mb-sm">
+                        <span class="material-symbols-outlined">apartment</span>
+                    </div>
+                    <p class="stat-label">Total Wards</p>
+                    <h3 id="statTotalWards" class="stat-value">--</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dots Indicator -->
+        <div class="flex-center mt-sm mb-md gap-sm" id="statsIndicator">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <!-- Navigation Tiles (3x2 grid) -->
+        <div class="nav-tiles" style="grid-template-columns: repeat(2, 1fr);">
+            <a href="/pos/" class="nav-tile">
+                <div class="nav-tile-icon pos">
+                    <span class="material-symbols-outlined">point_of_sale</span>
+                </div>
+                <span class="nav-tile-label">POS Billing</span>
+            </a>
+            <a href="/inventory/" class="nav-tile">
+                <div class="nav-tile-icon inventory">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                </div>
+                <span class="nav-tile-label">Inventory</span>
+            </a>
+            <a href="/families/" class="nav-tile">
+                <div class="nav-tile-icon members">
+                    <span class="material-symbols-outlined">groups</span>
+                </div>
+                <span class="nav-tile-label">Members &amp; Wards</span>
+            </a>
+            <a href="/sales/" class="nav-tile">
+                <div class="nav-tile-icon sales">
+                    <span class="material-symbols-outlined">history</span>
+                </div>
+                <span class="nav-tile-label">Sales History</span>
+            </a>
+            <a href="/analytics/" class="nav-tile">
+                <div class="nav-tile-icon" style="background-color: #E0F2FE; color: #0284C7;">
+                    <span class="material-symbols-outlined">query_stats</span>
+                </div>
+                <span class="nav-tile-label">Analytics</span>
+            </a>
+            <a href="#" onclick="openSettingsModal(); return false;" class="nav-tile">
+                <div class="nav-tile-icon" style="background-color: #F1F5F9; color: #475569;">
+                    <span class="material-symbols-outlined">qr_code_scanner</span>
+                </div>
+                <span class="nav-tile-label">UPI Config</span>
+            </a>
+        </div>
+
+        <!-- Quick Actions & Recent Activity Layout -->
+        <div style="display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 8px;">
+
+            <!-- Quick Actions -->
+            <div class="card p-md">
+                <h3 class="text-lg bold text-dark mb-md">Quick Actions</h3>
+                <div style="display:flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="/pos/" class="btn btn-primary" style="flex:1; min-width: 140px;">
+                        <span class="material-symbols-outlined" style="font-size:18px;">add_circle</span>
+                        New Sale
+                    </a>
+                    <a href="/families/" class="btn btn-primary" style="flex:1; min-width: 140px;">
+                        <span class="material-symbols-outlined" style="font-size:18px;">person_add</span>
+                        Add Member
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="card p-md">
+                <div class="flex-between mb-md">
+                    <h3 class="text-lg bold text-dark">Recent Activity</h3>
+                    <a href="/sales/" class="btn btn-text" style="width:auto; padding:0;">View All</a>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-green);">
+                                <th class="text-xs uppercase text-light p-md" style="padding-bottom:16px;">Date</th>
+                                <th class="text-xs uppercase text-light p-md" style="padding-bottom:16px;">Family</th>
+                                <th class="text-xs uppercase text-light p-md"
+                                    style="padding-bottom:16px; text-align:right;">Amount</th>
+                                <th class="text-xs uppercase text-light p-md"
+                                    style="padding-bottom:16px; text-align:right;">Payment</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTransactionsBody">
+                            <!-- Invoices populated by JS -->
+                            <tr>
+                                <td colspan="4" class="text-center text-muted" style="padding: 24px;">Loading recent
+                                    activity...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal-overlay">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h2 class="modal-title">Store Settings</h2>
+                    <button onclick="closeSettingsModal()" class="modal-close">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <form id="settingsForm" class="flex-col gap-md">
+                    <div>
+                        <label class="label">Merchant UPI ID</label>
+                        <div class="input-wrapper">
+                            
+                            <input id="upiIdInput" class="input input-with-icon" placeholder="e.g. store@sbi" type="text" />
+                        </div>
+                        <p class="text-xs text-muted mt-xs">Used for generating dynamic QR codes during POS billing.</p>
+                    </div>
+                    <div>
+                        <label class="label">Merchant Name</label>
+                        <div class="input-wrapper">
+                            
+                            <input id="merchantNameInput" class="input input-with-icon" placeholder="e.g. My Store" type="text" />
+                        </div>
+                    </div>
+                    <button id="saveSettingsBtn" type="submit" class="btn btn-primary-lg mt-lg">
+                        Save Settings
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <script src="/static/js/auth.js"></script>
+        <script src="/static/js/api.js?v=9"></script>
+        <script src="/static/js/dashboard.js?v=9"></script>
+        <script src="/static/js/pwa.js"></script>
+</body>
+
+</html>
